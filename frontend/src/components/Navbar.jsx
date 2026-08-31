@@ -15,7 +15,7 @@ const Navbar = () => {
       </button>
       <LuBookOpen className="text-gold" size={20} />
       <h2 className="font-display text-lg font-semibold text-paper tracking-wide">
-        The Ledger
+  SmartSpend <span className="text-gold">–</span> The Ledger
       </h2>
 
       {openMenu && (

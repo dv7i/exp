@@ -4,7 +4,7 @@ import Sidebar from "./Sidebar";
 
 const DashboardLayout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-[#fbfbfc]">
+    <div className="min-h-screen bg-paper">
       <Navbar />
       <div className="flex">
         <Sidebar />

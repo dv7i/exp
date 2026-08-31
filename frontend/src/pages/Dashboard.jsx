@@ -31,7 +31,7 @@ const Dashboard = () => {
   if (loading) {
     return (
       <DashboardLayout>
-        <p className="text-sm text-gray-500">Loading dashboard...</p>
+        <p className="text-sm text-ink/50 font-display italic">Opening the ledger...</p>
       </DashboardLayout>
     );
   }
@@ -43,19 +43,22 @@ const Dashboard = () => {
           icon={<LuWalletMinimal />}
           label="Total Balance"
           value={data?.totalBalance || 0}
-          color="#875cf5"
+          color="#15213B"
+          delay={0}
         />
         <InfoCard
           icon={<LuTrendingUp />}
           label="Total Income"
           value={data?.totalIncome || 0}
-          color="#16a34a"
+          color="#2F6B47"
+          delay={80}
         />
         <InfoCard
           icon={<LuTrendingDown />}
           label="Total Expenses"
           value={data?.totalExpense || 0}
-          color="#dc2626"
+          color="#A83D2C"
+          delay={160}
         />
       </div>
 
@@ -69,7 +72,7 @@ const Dashboard = () => {
           data={data?.last30DaysExpense?.transactions || []}
           dataKey="amount"
           title="Last 30 Days Expenses"
-          color="#fa2c37"
+          color="#A83D2C"
         />
       </div>
 
@@ -78,16 +81,18 @@ const Dashboard = () => {
           data={data?.last60DaysIncome?.transactions || []}
           dataKey="amount"
           title="Last 60 Days Income"
-          color="#16a34a"
+          color="#2F6B47"
         />
 
-        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-          <h5 className="text-base font-semibold text-gray-800 mb-3">
-            Recent Transactions
+        <div className="lift-card paper-grain rise-in bg-white rounded-xl p-5 border border-ink/10 shadow-sm">
+          <h5 className="font-display text-lg font-semibold text-ink mb-3">
+            Recent Entries
           </h5>
-          <div className="flex flex-col divide-y divide-gray-100">
+          <div className="flex flex-col divide-y divide-ink/5">
             {(data?.recentTransactions || []).length === 0 && (
-              <p className="text-sm text-gray-400 py-4">No transactions yet</p>
+              <p className="text-sm text-ink/40 py-4 italic font-display">
+                No entries in the ledger yet.
+              </p>
             )}
             {(data?.recentTransactions || []).map((item) => (
               <TransactionItem key={item._id} item={item} type={item.type} />

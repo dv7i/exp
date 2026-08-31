@@ -84,17 +84,17 @@ const Expense = () => {
   return (
     <DashboardLayout>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-gray-800">Expense</h2>
+        <h2 className="font-display text-xl font-semibold text-ink">Expense Ledger</h2>
         <div className="flex gap-2">
           <button
             onClick={handleDownload}
-            className="flex items-center gap-2 text-sm font-medium border border-gray-300 px-4 py-2 rounded-lg hover:bg-gray-50"
+            className="flex items-center gap-2 text-sm font-medium border border-ink/20 text-ink px-4 py-2 rounded-lg hover:bg-ink/5 transition-colors"
           >
             <LuDownload size={16} /> Download
           </button>
           <button
             onClick={() => setOpenModal(true)}
-            className="flex items-center gap-2 text-sm font-medium bg-primary text-white px-4 py-2 rounded-lg hover:opacity-90"
+            className="flex items-center gap-2 text-sm font-medium bg-ink text-paper px-4 py-2 rounded-lg hover:bg-ink/90 transition-colors border-b-2 border-gold"
           >
             <LuPlus size={16} /> Add Expense
           </button>
@@ -110,13 +110,13 @@ const Expense = () => {
         />
       </div>
 
-      <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-        <h5 className="text-base font-semibold text-gray-800 mb-3">Expense Categories</h5>
-        {loading && <p className="text-sm text-gray-400">Loading...</p>}
+      <div className="lift-card paper-grain rise-in bg-white rounded-xl p-5 border border-ink/10 shadow-sm">
+        <h5 className="font-display text-lg font-semibold text-ink mb-3">Expense Categories</h5>
+        {loading && <p className="text-sm text-ink/40 italic font-display">Loading...</p>}
         {!loading && expenseData.length === 0 && (
-          <p className="text-sm text-gray-400 py-4">No expense records yet</p>
+          <p className="text-sm text-ink/40 py-4 italic font-display">No expense entries in the ledger yet.</p>
         )}
-        <div className="flex flex-col divide-y divide-gray-100">
+        <div className="flex flex-col divide-y divide-ink/5">
           {expenseData.map((item) => (
             <TransactionItem key={item._id} item={item} type="expense" onDelete={handleDelete} />
           ))}

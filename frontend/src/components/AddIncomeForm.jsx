@@ -16,8 +16,8 @@ const AddIncomeForm = ({ onAddIncome }) => {
             key={emoji}
             type="button"
             onClick={() => handleChange("icon", emoji)}
-            className={`w-9 h-9 flex items-center justify-center rounded-lg text-lg border ${
-              form.icon === emoji ? "border-primary bg-primary/10" : "border-gray-200"
+            className={`w-9 h-9 flex items-center justify-center rounded-lg text-lg border transition-colors ${
+              form.icon === emoji ? "border-gold bg-gold/10" : "border-ink/15"
             }`}
           >
             {emoji}
@@ -47,7 +47,7 @@ const AddIncomeForm = ({ onAddIncome }) => {
 
       <button
         onClick={() => onAddIncome(form)}
-        className="w-full bg-primary text-white py-2.5 rounded-lg text-sm font-medium mt-2 hover:opacity-90 transition-opacity"
+        className="w-full bg-ink text-paper py-2.5 rounded-lg text-sm font-medium mt-2 hover:bg-ink/90 transition-colors border-b-2 border-gold"
       >
         Add Income
       </button>

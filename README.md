@@ -66,9 +66,3 @@ App runs on `http://localhost:5173`
 ## Not Yet Implemented (planned next)
 - 🔲 RAG-based natural language querying over financial data
 - 🔲 Forgot Password with email recovery
-
-## Notes
-- The frontend axios instance points to `http://localhost:8000` by default — update
-  `frontend/src/utils/axiosInstance.js` if your backend runs elsewhere.
-- Uploaded profile images are served from `backend/uploads/` — make sure this folder exists
-  (it's already created) and is writable.
